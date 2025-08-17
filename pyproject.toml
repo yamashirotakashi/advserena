@@ -69,6 +69,7 @@ markers = [
     "tdd_red: marks tests as TDD RED phase (expected to fail)",
     "tdd_green: marks tests as TDD GREEN phase (minimal implementation)",
     "tdd_refactor: marks tests as TDD REFACTOR phase (design improvement)",
+    "phase1: marks tests as Phase 1 LogBuffer extension tests",
 ]
 
 [tool.coverage.run]

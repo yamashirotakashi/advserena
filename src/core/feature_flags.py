@@ -22,9 +22,21 @@ class FeatureFlags:
     def __init__(self, config_file: Optional[str] = None):
         """Initialize Feature Flags with default configuration."""
         self._flags = {
-            'adaptive_logbuffer': False,  # Phase 1
-            'lsp_hybrid': False,         # Phase 2  
-            'serena_alternative': False, # Phase 3 (conditional)
+            # Phase 1: Adaptive LogBuffer features
+            'adaptive_logbuffer': False,
+            'memory_pressure_handling': False,
+            'disk_spill_functionality': False,
+            'backpressure_control': False,
+            'performance_metrics': False,
+            'concurrent_optimization': False,
+            'advanced_search': False,
+            'state_persistence': False,
+            
+            # Phase 2: LSP Hybrid features
+            'lsp_hybrid': False,
+            
+            # Phase 3: Serena Alternative (conditional)
+            'serena_alternative': False,
         }
         self._lock = threading.Lock()
         self._config_file = config_file
@@ -78,7 +90,19 @@ class FeatureFlagManager:
     def enable_phase(self, phase: int) -> None:
         """Enable flags for a specific phase."""
         if phase == 1:
-            self._feature_flags.set_flag('adaptive_logbuffer', True)
+            # Enable all Phase 1 features
+            phase1_flags = [
+                'adaptive_logbuffer',
+                'memory_pressure_handling',
+                'disk_spill_functionality',
+                'backpressure_control',
+                'performance_metrics',
+                'concurrent_optimization',
+                'advanced_search',
+                'state_persistence'
+            ]
+            for flag in phase1_flags:
+                self._feature_flags.set_flag(flag, True)
         elif phase == 2:
             self._feature_flags.set_flag('lsp_hybrid', True)
         elif phase == 3:
@@ -87,7 +111,19 @@ class FeatureFlagManager:
     def disable_phase(self, phase: int) -> None:
         """Disable flags for a specific phase."""
         if phase == 1:
-            self._feature_flags.set_flag('adaptive_logbuffer', False)
+            # Disable all Phase 1 features
+            phase1_flags = [
+                'adaptive_logbuffer',
+                'memory_pressure_handling',
+                'disk_spill_functionality',
+                'backpressure_control',
+                'performance_metrics',
+                'concurrent_optimization',
+                'advanced_search',
+                'state_persistence'
+            ]
+            for flag in phase1_flags:
+                self._feature_flags.set_flag(flag, False)
         elif phase == 2:
             self._feature_flags.set_flag('lsp_hybrid', False)
         elif phase == 3:
@@ -98,11 +134,46 @@ class FeatureFlagManager:
         active_phases = []
         flags = self._feature_flags.get_all_flags()
         
-        if flags.get('adaptive_logbuffer', False):
+        # Check if any Phase 1 feature is enabled
+        phase1_flags = [
+            'adaptive_logbuffer', 'memory_pressure_handling',
+            'disk_spill_functionality', 'backpressure_control',
+            'performance_metrics', 'concurrent_optimization',
+            'advanced_search', 'state_persistence'
+        ]
+        if any(flags.get(flag, False) for flag in phase1_flags):
             active_phases.append(1)
+            
         if flags.get('lsp_hybrid', False):
             active_phases.append(2)
         if flags.get('serena_alternative', False):
             active_phases.append(3)
             
         return active_phases
+
+    
+    def enable_phase1_feature(self, feature_name: str) -> bool:
+        """Enable a specific Phase 1 feature."""
+        phase1_features = [
+            'adaptive_logbuffer', 'memory_pressure_handling',
+            'disk_spill_functionality', 'backpressure_control',
+            'performance_metrics', 'concurrent_optimization',
+            'advanced_search', 'state_persistence'
+        ]
+        
+        if feature_name in phase1_features:
+            self._feature_flags.set_flag(feature_name, True)
+            return True
+        return False
+    
+    def get_phase1_status(self) -> Dict[str, bool]:
+        """Get status of all Phase 1 features."""
+        phase1_features = [
+            'adaptive_logbuffer', 'memory_pressure_handling',
+            'disk_spill_functionality', 'backpressure_control',
+            'performance_metrics', 'concurrent_optimization',
+            'advanced_search', 'state_persistence'
+        ]
+        
+        flags = self._feature_flags.get_all_flags()
+        return {feature: flags.get(feature, False) for feature in phase1_features}

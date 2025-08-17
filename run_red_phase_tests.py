@@ -14,7 +14,7 @@ def run_red_phase_tests():
     print("=" * 60)
     
     # プロジェクトルートに移動
-    os.chdir("/mnt/c/Users/tky99/DEV/nextmcp")
+    os.chdir("/mnt/c/Users/tky99/dev/nextmcp/projects/advserena")
     
     # RED Phaseテストのマーカーで実行
     cmd = [
@@ -62,8 +62,9 @@ def check_test_structure():
     
     test_files = [
         "tests/unit/test_phase0_red.py",
-        "tests/integration/test_phase0_integration_red.py", 
-        "tests/performance/test_phase0_performance_red.py"
+        "tests/unit/test_phase1_logbuffer_red.py",
+        "tests/integration/test_phase0_integration_red.py",
+        "tests/integration/test_phase1_integration_red.py"
     ]
     
     for test_file in test_files:
